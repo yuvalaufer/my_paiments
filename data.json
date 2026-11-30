@@ -263,5 +263,17 @@
         }
       }
     }
+  ],
+  "2026-11": [
+    {
+      "id": 1795998748440,
+      "date": "2026-11-09",
+      "client": "Flow (לילך קינן)",
+      "type": "פליּיבק",
+      "location": "רעננה",
+      "amount": 750,
+      "isPaid": false,
+      "isIchilov": false
+    }
   ]
 }
