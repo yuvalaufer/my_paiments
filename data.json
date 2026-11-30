@@ -190,7 +190,7 @@
       "type": "1 מופעים",
       "location": "בי\"ח בני ציון",
       "amount": 722,
-      "isPaid": false,
+      "isPaid": true,
       "isIchilov": true,
       "ichilovData": {
         "showsCount": 1,
@@ -230,7 +230,7 @@
       "type": "1 מופעים",
       "location": "בי\"ח זיו צפת",
       "amount": 847,
-      "isPaid": false,
+      "isPaid": true,
       "isIchilov": true,
       "ichilovData": {
         "showsCount": 1,
