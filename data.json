@@ -275,5 +275,47 @@
       "isPaid": false,
       "isIchilov": false
     }
+  ],
+  "2026-12": [
+    {
+      "id": 1796331666841,
+      "date": "2026-12-03",
+      "client": "החברה מאיכילוב",
+      "type": "1 מופעים",
+      "location": "כפר חסידים",
+      "amount": 788,
+      "isPaid": false,
+      "isIchilov": true,
+      "ichilovData": {
+        "showsCount": 1,
+        "locationsArray": [
+          "כפר חסידים"
+        ],
+        "showsTypesArray": [
+          "רגיל"
+        ],
+        "showsTypesSummary": "מופע 1 (רגיל)",
+        "kmSegmentsArray": [
+          96
+        ],
+        "timeSegmentsArray": [
+          58,
+          75
+        ],
+        "totalMins": 133,
+        "location": "כפר חסידים",
+        "calcDetails": {
+          "basePay": 670,
+          "kmPay": 48,
+          "timePay": 70,
+          "totalPay": 788,
+          "totalKm": 96,
+          "totalMins": 133,
+          "excessMins": 13,
+          "totalHoursStr": "2:13",
+          "excessHoursStr": "0:13"
+        }
+      }
+    }
   ]
 }
