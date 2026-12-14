@@ -272,7 +272,7 @@
       "type": "פליּיבק",
       "location": "רעננה",
       "amount": 750,
-      "isPaid": false,
+      "isPaid": true,
       "isIchilov": false
     }
   ],
