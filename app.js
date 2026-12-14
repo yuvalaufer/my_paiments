@@ -797,6 +797,18 @@ function renderDashboard() {
                     </td>
                 `;
 
+                const clientCell = tr.cells[1];
+                const clientName = clientCell.textContent;
+                if (clientName.trim()) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'client-month-link';
+                    button.textContent = clientName;
+                    button.title = 'הצגת ריכוז חודשי ללקוח';
+                    button.setAttribute('aria-haspopup', 'dialog');
+                    button.onclick = () => showClientMonth(clientName);
+                    clientCell.replaceChildren(button);
+                }
                 mainList.appendChild(tr);
             }
 
@@ -2370,3 +2382,50 @@ document.addEventListener('DOMContentLoaded', () => {
     loadData();
 });
 
+
+function showClientMonth(client) {
+    const rows = (currentData[selectedMonth] || []).filter(
+        item => String(item.client || '').trim() === client.trim()
+    );
+    const money = n => '₪' + n.toLocaleString('he-IL', { maximumFractionDigits: 2 });
+    let paid = 0, unpaid = 0;
+    const body = rows.map(item => {
+        const amount = Number(item.amount) || 0;
+        if (item.isPaid) paid += amount;
+        else unpaid += amount;
+        const info = item.isIchilov && item.ichilovData;
+        const location = Array.isArray(info?.locationsArray) && info.locationsArray.length
+            ? info.locationsArray.join(' | ')
+            : info?.location || item.location || '';
+        const fields = [item.date, item.type, location, money(amount)];
+        return `<tr>
+            ${fields.map(v => `<td>${escapePaymentHTML(v)}</td>`).join('')}
+            <td><span class="status-btn ${item.isPaid ? 'paid' : 'unpaid'}">
+                ${item.isPaid ? '✓ שולם' : '✗ טרם שולם'}
+            </span></td>
+        </tr>`;
+    }).join('');
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'client-month';
+    dialog.setAttribute('aria-labelledby', 'client-month-title');
+    const month = selectedMonth.split('-').reverse().join('/');
+    dialog.innerHTML = `
+        <button type="button" class="close-btn" aria-label="סגירה" autofocus>×</button>
+        <h2 id="client-month-title"><bdi>${escapePaymentHTML(client)}</bdi> · ${escapePaymentHTML(month)}</h2>
+        <div class="table-responsive" tabindex="0">
+            <table>
+                <thead><tr><th>תאריך</th><th>סוג עבודה</th><th>מיקום</th><th>סכום</th><th>סטטוס תשלום</th></tr></thead>
+                <tbody>${body}</tbody>
+            </table>
+        </div>
+        <div class="summary-cards">
+            <div class="summary-card total"><h3>סה״כ לחודש</h3><p>${money(paid + unpaid)}</p></div>
+            <div class="summary-card paid"><h3>שולם</h3><p>${money(paid)}</p></div>
+            <div class="summary-card unpaid"><h3>נותר לגבייה</h3><p>${money(unpaid)}</p></div>
+        </div>`;
+    dialog.querySelector('.close-btn').onclick = () => dialog.close();
+    dialog.addEventListener('close', () => dialog.remove(), { once: true });
+    document.body.appendChild(dialog);
+    dialog.showModal();
+}
