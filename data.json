@@ -316,6 +316,26 @@
           "excessHoursStr": "0:13"
         }
       }
+    },
+    {
+      "id": 1797286550978,
+      "date": "2026-12-07",
+      "client": "קונסרבטוריון בנימינה",
+      "type": "מקהלה",
+      "location": "בנימינה",
+      "amount": 350,
+      "isPaid": false,
+      "isIchilov": false
+    },
+    {
+      "id": 1797286566873,
+      "date": "2026-12-14",
+      "client": "קונסרבטוריון בנימינה",
+      "type": "מקהלה",
+      "location": "בנימינה",
+      "amount": 350,
+      "isPaid": false,
+      "isIchilov": false
     }
   ]
 }
